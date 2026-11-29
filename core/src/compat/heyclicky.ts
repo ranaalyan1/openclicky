@@ -97,6 +97,82 @@ export const HEYCLICKY_SURFACE: ToolMapping[] = [
       { action: 'list / open / reveal', command: 'pc.files.read', status: 'degraded', note: 'plain file reads only' },
     ],
   },
+  {
+    tool: 'open_url',
+    purpose: 'opens a link in the browser the user already has open',
+    actions: [
+      { action: 'open {url}', command: 'web.navigate', status: 'implemented', note: 'same call, returns title and page text' },
+    ],
+  },
+  {
+    tool: 'copy_to_clipboard',
+    purpose: 'puts text on the clipboard so the user can paste it somewhere',
+    actions: [{ action: 'copy {text}', command: 'pc.clipboard', status: 'implemented' }],
+  },
+  {
+    tool: 'insert_text',
+    purpose: 'types text into whatever field has focus on the user screen',
+    actions: [{ action: 'insert {text}', command: 'pc.type_text', status: 'implemented', note: 'no field targeting; it types into focus' }],
+  },
+  {
+    tool: 'file_read',
+    purpose: 'reads a file the user points at',
+    actions: [
+      { action: 'read {path}', command: 'pc.files.read', status: 'implemented', note: 'text files, truncated, approval per call' },
+      { action: 'list {folder} / write {path, content}', command: '', status: 'absent', note: 'listing and writing land with the sandbox worker' },
+    ],
+  },
+  {
+    tool: 'shell_exec',
+    purpose: 'runs a shell command on the user machine',
+    actions: [
+      { action: 'run {command}', command: '', status: 'absent', note: 'no shell runtime; needs the sandbox worker and a per-call approval card' },
+    ],
+  },
+  {
+    tool: 'google_calendar_find_events',
+    purpose: 'reads the user calendar through their connected Google account',
+    actions: [{ action: 'find {query, timeMin, timeMax}', command: '', status: 'absent', note: 'no Google connector yet' }],
+  },
+  {
+    tool: 'google_calendar_create_event',
+    purpose: 'creates an event on the user calendar',
+    actions: [{ action: 'create {title, start, end}', command: '', status: 'absent', note: 'no Google connector yet' }],
+  },
+  {
+    tool: 'play_on_spotify',
+    purpose: 'starts a track in the user Spotify',
+    actions: [
+      { action: 'play {query}', command: '', status: 'absent', note: 'HeyClicky resolves the track server-side then deep-links into the app; no Spotify connector here' },
+    ],
+  },
+  {
+    tool: 'save_memory',
+    purpose: 'writes a durable note about the user',
+    actions: [
+      { action: 'save {text}', command: '', status: 'absent', note: 'memory lives in the host agent, not in the openclicky core' },
+    ],
+  },
+  {
+    tool: 'clicky_progress',
+    purpose: 'streams a progress line to the card while a long job runs',
+    actions: [
+      { action: 'report {text}', command: '', status: 'absent', note: 'the executor already emits progress; a dedicated tool lands with sub-sessions' },
+    ],
+  },
+  {
+    tool: 'drawing',
+    purpose: 'draws on the user screen from a small program the app renders',
+    actions: [
+      { action: 'draw {code}', command: '', status: 'absent', note: 'needs a renderer; HeyClicky runs the program in a V8 sandbox' },
+      { action: 'save_drawing {id}', command: '', status: 'absent' },
+    ],
+  },
+  {
+    tool: 'routines',
+    purpose: 'schedules the assistant to run a job later or on a repeat',
+    actions: [{ action: 'create / list / cancel', command: '', status: 'absent', note: 'no scheduler in the core yet' }],
+  },
 ];
 
 /** Tools worth advertising to a model today (hidden if every action is absent). */
